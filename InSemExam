@@ -1,0 +1,83 @@
+import React, { useState } from "react";
+import "./ClickEvent.css";
+
+const ClickEvent = () => {
+  const [message, setMessage] = useState("Hello!");
+
+  const handleClick = () => {
+    // Option 1: Show alert
+    // alert("Button Clicked!");
+
+    // Option 2: Change message using state
+    setMessage("Button was clicked!");
+  };
+
+  return (
+    <div className="click-container">
+      <button className="click-button" onClick={handleClick}>
+        Click Me
+      </button>
+      <p className="click-message">{message}</p>
+    </div>
+  );
+};
+
+export default ClickEvent;
+
+
+
+.click-container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.click-button {
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.click-button:hover {
+  background-color: #45a049;
+}
+
+.click-message {
+  font-size: 20px;
+  margin-top: 20px;
+  color: #333;
+}
+
+
+import React from "react";
+import ClickEvent from "./basics/ClickEvent";
+
+function App() {
+  return (
+    <div className="App">
+      <ClickEvent />
+    </div>
+  );
+}
+
+export default App;
+
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+
